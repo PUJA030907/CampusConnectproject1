@@ -1,0 +1,3001 @@
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #f6faff;
+    background-image:
+        radial-gradient(at 8% 12%, rgba(56, 189, 248, 0.24) 0px, transparent 45%),
+        radial-gradient(at 92% 10%, rgba(167, 139, 250, 0.22) 0px, transparent 45%),
+        radial-gradient(at 85% 88%, rgba(45, 212, 191, 0.22) 0px, transparent 48%),
+        radial-gradient(at 15% 85%, rgba(251, 207, 232, 0.24) 0px, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, #eef6ff 48%, #f3f0ff 100%);
+    background-attachment: fixed;
+    color: #1e293b;
+}
+
+/* Navbar */
+
+nav {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(224, 242, 254, 0.88) 50%, rgba(237, 233, 254, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+nav h2 {
+    color: #00bcd4;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-block;
+  background: #7999a7; /* Light Cyan/Blue (Dark Mode button jaisa) */
+  color: #0f172a;      /* Dark text padhne mein easy rahega */
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  background: #0284c7;
+  color: white;
+}
+
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+    color: #263238;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* Sections */
+section {
+    padding: 60px 10%;
+    text-align: center;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+section h2 {
+    color: #1e293b;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: #64748b;
+}
+/* Cards */
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+
+button {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #008c9e;
+}
+
+/* Contact */
+
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    height: 120px;
+}
+
+#result {
+    margin-top: 20px;
+    color: green;
+}
+
+/* Footer */
+
+footer {
+    background: #263238;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+/* Dashboard */
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    background: white;
+    width: 230px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.dashboard-card h3 {
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    margin-bottom: 18px;
+}
+
+#dashboardResult {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.search-events-section {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+}
+/* Search Events */
+
+#eventSearch {
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.search-event {
+    background: white;
+    max-width: 600px;
+    margin: 15px auto;
+    padding: 20px;
+    text-align: left;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.search-event h3 {
+    margin-bottom: 8px;
+}
+/* Dark Mode */
+
+.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode .card,
+.dark-mode .dashboard-card,
+.dark-mode .search-event {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode textarea {
+    background: #2a2a2a;
+    color: white;
+    border: 1px solid #555;
+}
+
+.dark-mode section {
+    background: #121212;
+}
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    nav ul li {
+        margin: 8px 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
+
+    .card,
+    .dashboard-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    #eventSearch {
+        width: 100%;
+    }
+}
+/* About Section */
+
+#about {
+    background: #f4f6f8;
+}
+
+.about-boxes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 30px auto;
+  flex-wrap: wrap;
+}
+
+.about-box {
+  background: white;
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.about-box h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.about-box p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+/* Student Profile */
+
+.profile-card {
+    background: white;
+    max-width: 400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.profile-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.profile-card h3 {
+    margin-bottom: 20px;
+}
+
+.profile-card p {
+    margin: 12px 0;
+}
+.about-box {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+}
+/* NAVBAR BUTTONS */
+nav ul li a {
+    display: inline-block !important;
+    background: #2563eb !important;
+    color: white !important;
+    padding: 10px 18px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    margin: 3px !important;
+}
+
+nav ul li a:hover {
+    background: #1d4ed8 !important;
+    color: white !important;
+}
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Sahi Blue Button Style */
+.btn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #138496;
+}
+/* Navbar buttons fix - Strict Override */
+nav a, nav ul li a {
+  background-color: #38bdf8 !important; /* Light Cyan Blue */
+  color: #0f172a !important;            /* Dark readable text */
+  padding: 8px 14px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  display: inline-block !important;
+  margin: 2px !important;
+  transition: all 0.2s ease !important;
+}
+
+nav a:hover, nav ul li a:hover {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+/* Modern Hero Section Styling */
+.hero-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0369a1 100%);
+  color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.hero-section h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.hero-section .highlight {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-section p {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto 30px auto;
+  line-height: 1.6;
+}
+
+.primary-btn {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+}
+/* Modern About Section Styling */
+.about-section {
+  padding: 70px 20px;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.about-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.about-header .highlight-text {
+  color: #0284c7;
+}
+
+.about-subtitle {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* 3-Card Side-by-Side Grid */
+.about-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.about-card {
+  background: #ffffff;
+  padding: 30px 24px;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 330px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #38bdf8;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+.card-icon-wrapper {
+  font-size: 2.2rem;
+  width: 60px;
+  height: 60px;
+  background: #f0f9ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+  transition: transform 0.3s ease;
+}
+
+.about-card:hover .card-icon-wrapper {
+  transform: scale(1.1);
+  background: #e0f2fe;
+}
+
+.about-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Accent top border colors for each card */
+.connect-card { border-top-color: #38bdf8; }
+.discover-card { border-top-color: #818cf8; }
+.grow-card { border-top-color: #34d399; }
+/* Modern Events Section Styling */
+.events-section {
+  padding: 70px 20px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.events-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.events-subtitle {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* 3-Card Grid Layout */
+.events-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.event-card {
+  background: #ffffff;
+  padding: 30px 24px;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 330px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #17a2b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.event-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+.event-icon-wrapper {
+  font-size: 2.2rem;
+  width: 60px;
+  height: 60px;
+  background: #e0f2fe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-icon-wrapper {
+  transform: scale(1.1);
+}
+
+.event-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.event-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Stylish Event Button */
+.event-btn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.event-btn:hover {
+  background-color: #138496;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+/* Accent Top Borders */
+.tech-card { border-top-color: #38bdf8; }
+.cultural-card { border-top-color: #f43f5e; }
+.sports-card { border-top-color: #10b981; }
+/* Modern College Clubs Section Styling */
+.clubs-section {
+  padding: 70px 20px;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.clubs-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.clubs-subtitle {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* 3-Card Grid Layout */
+.clubs-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.club-card {
+  background: #ffffff;
+  padding: 30px 24px;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 330px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #17a2b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.club-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+.club-icon-wrapper {
+  font-size: 2.2rem;
+  width: 60px;
+  height: 60px;
+  background: #e0f2fe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+  transition: transform 0.3s ease;
+}
+
+.club-card:hover .club-icon-wrapper {
+  transform: scale(1.1);
+}
+
+.club-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.club-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Matching Join Club Button */
+.club-btn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.club-btn:hover {
+  background-color: #138496;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+/* Accent Top Borders */
+.coding-card { border-top-color: #38bdf8; }
+.art-card { border-top-color: #ec4899; }
+.sports-card { border-top-color: #f59e0b; }
+/* Modern Forms & Interactive Buttons Styling */
+form {
+  background: #ffffff;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 32px 28px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #38bdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Form Input & Select Styling */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+form input:focus,
+form select:focus {
+  border-color: #38bdf8;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Full-Width Attractive Action Buttons */
+form button,
+form input[type="submit"] {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #17a2b8;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.25);
+}
+
+form button:hover,
+form input[type="submit"]:hover {
+  background-color: #138496;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 162, 184, 0.4);
+}
+/* Find Campus Events Alignment & Cards Fix */
+.search-events-section {
+  padding: 60px 20px;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.search-box-wrapper {
+  max-width: 500px;
+  margin: 0 auto 35px auto;
+}
+
+.search-box-wrapper input {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 30px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.events-grid-results {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 25px !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  flex-wrap: wrap !important;
+}
+
+.search-event-card {
+  background: #ffffff !important;
+  padding: 25px 20px !important;
+  border-radius: 16px !important;
+  flex: 1 !important;
+  min-width: 260px !important;
+  max-width: 350px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid #38bdf8 !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.event-badge {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0284c7;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 20px;
+  margin: 0 auto 10px auto;
+  width: fit-content;
+}
+
+/* Student Dashboard 4-Column Grid Fix */
+.dashboard-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  max-width: 1100px !important;
+  margin: 30px auto 0 auto !important;
+  flex-wrap: wrap !important;
+}
+
+.dashboard-card {
+  background: #ffffff !important;
+  padding: 24px 18px !important;
+  border-radius: 16px !important;
+  flex: 1 !important;
+  min-width: 200px !important;
+  max-width: 250px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid #17a2b8 !important;
+  text-align: center !important;
+}
+/* Modern Search Events Styling */
+.search-events-section {
+  padding: 60px 20px;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.search-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.search-subtitle {
+  font-size: 1rem;
+  color: #64748b;
+  max-width: 650px;
+  margin: 0 auto 25px auto;
+}
+
+.search-box-wrapper {
+  max-width: 500px;
+  margin: 0 auto 35px auto;
+}
+
+.search-box-wrapper input {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 30px;
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.search-box-wrapper input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+/* Horizontal 3-Column / Multi-Card Grid */
+.events-grid-results {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 22px !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  flex-wrap: wrap !important;
+}
+
+.search-event-card {
+  background: #ffffff !important;
+  padding: 26px 20px !important;
+  border-radius: 16px !important;
+  flex: 1 1 220px !important;
+  max-width: 250px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid #17a2b8 !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  transition: all 0.3s ease !important;
+}
+
+.search-event-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 18px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Badges */
+.event-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 20px;
+  margin: 0 auto 10px auto;
+  width: fit-content;
+}
+
+.event-badge.tech { background: #e0f2fe; color: #0284c7; }
+.event-badge.cultural { background: #ffe4e6; color: #e11d48; }
+.event-badge.sports { background: #fef3c7; color: #d97706; }
+.event-badge.media { background: #f3e8ff; color: #9333ea; }
+
+.tech-border { border-top-color: #38bdf8 !important; }
+.cultural-border { border-top-color: #f43f5e !important; }
+.sports-border { border-top-color: #f59e0b !important; }
+.media-border { border-top-color: #a855f7 !important; }
+
+/* Buttons */
+.event-btn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.2s ease;
+}
+
+.event-btn:hover {
+  background-color: #138496;
+  transform: translateY(-1px);
+}
+/* Profile & Contact Modern Design */
+.profile-section, .contact-section {
+  padding: 60px 20px;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.profile-header h2, .contact-card h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 25px;
+}
+
+.profile-card-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-card {
+  background: #ffffff;
+  padding: 35px 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  border-top: 5px solid #17a2b8;
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px auto;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  background: #e0f2fe;
+  border-radius: 50%;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-badge {
+  position: absolute;
+  bottom: 0;
+  right: -5px;
+  background: #10b981;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 2px solid #ffffff;
+}
+
+.profile-card h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.profile-role {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.profile-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  background: #f8fafc;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+  margin-bottom: 25px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.info-icon {
+  font-size: 1.3rem;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.info-item label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+  font-weight: 700;
+  display: block;
+}
+
+.info-item p {
+  font-size: 0.95rem;
+  color: #1e293b;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profile-btn {
+  width: 100%;
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-btn:hover {
+  background-color: #138496;
+}
+
+.contact-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  border-radius: 20px;
+  border: 1px solid #bae6fd;
+  box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.15);
+}
+
+.contact-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.contact-card p {
+  color: #475569;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.contact-btn {
+  background-color: #0284c7;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.contact-btn:hover {
+  background-color: #0369a1;
+  transform: translateY(-2px);
+}
+/* ==========================================
+   GLOBAL DARK MODE OVERRIDES & FIXES
+   ========================================== */
+
+/* Page Background & Body Colors */
+body, 
+section, 
+.dashboard-section, 
+.search-events-section, 
+.profile-section, 
+.contact-section {
+  background-color: #0f172a !important; /* Deep dark blue background */
+  color: #f8fafc !important;
+}
+
+/* Headings & Subtitles Fix */
+h1, h2, h3, h4, 
+.dashboard-header h2, 
+.search-header h2, 
+.profile-header h2,
+.highlight-text {
+  color: #ffffff !important;
+}
+
+.dashboard-subtitle, 
+.search-subtitle, 
+.profile-role, 
+.contact-card p,
+p {
+  color: #94a3b8 !important; /* Light grayish text for subtitles */
+}
+
+/* Card Boxes in Dark Mode */
+.dashboard-card, 
+.search-event-card, 
+.profile-card, 
+.contact-card {
+  background-color: #1e293b !important; /* Dark Slate Card Background */
+  border: 1px solid #334155 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dashboard-card h3, 
+.search-event-card h3, 
+.profile-card h3 {
+  color: #f8fafc !important;
+}
+
+.dashboard-card p, 
+.search-event-card p {
+  color: #cbd5e1 !important;
+}
+
+/* Search Bar Input Fix */
+.search-box-wrapper input {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+}
+
+.search-box-wrapper input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.search-box-wrapper input:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25) !important;
+}
+
+/* Profile Info Inner Box Fix */
+.profile-info-grid {
+  background-color: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+.info-icon {
+  background-color: #1e293b !important;
+  color: #38bdf8 !important;
+}
+
+.info-item label {
+  color: #64748b !important;
+}
+
+.info-item p {
+  color: #f8fafc !important;
+}
+
+/* Category Badges Styling in Dark Mode */
+.event-badge.tech { background: rgba(56, 189, 248, 0.2) !important; color: #38bdf8 !important; }
+.event-badge.cultural { background: rgba(244, 63, 94, 0.2) !important; color: #fb7185 !important; }
+.event-badge.sports { background: rgba(245, 158, 11, 0.2) !important; color: #fbbf24 !important; }
+.event-badge.media { background: rgba(168, 85, 247, 0.2) !important; color: #c084fc !important; }
+
+/* Contact Us Card Gradient Fix */
+.contact-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  border: 1px solid #0284c7 !important;
+}
+/* Cards Heading & Text Color Fix */
+.club-card h3, 
+.event-card h3,
+.club-card coding-card h3,
+.club-card art-card h3,
+.club-card sports-card h3 {
+  color: #0f172a !important; /* Dark slate heading color */
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin: 10px 0 !important;
+  display: block !important;
+}
+
+.club-card p, 
+.event-card p {
+  color: #475569 !important; /* Dark gray paragraph text */
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+}
+/* About CampusConnect Card Text Fix */
+.about-card h3,
+.about-card h4,
+.about-grid h3,
+.feature-card h3 {
+  color: #0f172a !important; /* Dark text for light white cards */
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin: 12px 0 8px 0 !important;
+  display: block !important;
+}
+
+.about-card p,
+.about-grid p,
+.feature-card p {
+  color: #475569 !important; /* Readable dark gray paragraph text */
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+}
+/* Glassmorphism Navigation Bar Styling */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 1.6rem;
+}
+
+.highlight-logo {
+  background: linear-gradient(135deg, #38bdf8 0%, #17a2b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  color: #94a3b8 !important;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.nav-btn.active {
+  color: #ffffff !important;
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.login-link {
+  border: 1px solid #38bdf8;
+  color: #38bdf8 !important;
+  margin-left: 6px;
+}
+
+.login-link:hover {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+}
+
+.register-link {
+  background: linear-gradient(135deg, #17a2b8 0%, #0284c7 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.register-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
+}
+
+.dark-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  margin-left: 6px;
+}
+
+.dark-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+/* ==========================================
+   NAVBAR & BUTTON READABILITY FIX
+   ========================================== */
+
+/* Navbar Container Spacing & Layout Fix */
+.navbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 12px 30px !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2) !important;
+}
+
+.nav-container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+/* Nav Link Buttons Readability */
+.nav-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f8fafc !important; /* Bold Crisp White Text */
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.nav-btn:hover {
+  background: #38bdf8 !important;
+  color: #0f172a !important; /* High contrast text on hover */
+  border-color: #38bdf8 !important;
+  transform: translateY(-1px) !important;
+}
+
+.nav-btn.active {
+  background: #17a2b8 !important;
+  color: #ffffff !important;
+  border-color: #17a2b8 !important;
+}
+
+/* Login & Register Buttons Styling */
+.login-link {
+  border: 1.5px solid #38bdf8 !important;
+  color: #38bdf8 !important;
+  background: transparent !important;
+}
+
+.login-link:hover {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+}
+
+.register-link {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;
+}
+
+.register-link:hover {
+  background: #0369a1 !important;
+  color: #ffffff !important;
+}
+
+.dark-toggle-btn {
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+}
+
+.dark-toggle-btn:hover {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+}
+/* Red Accent Logout Button Styling */
+.logout-link {
+  border: 1px solid #f43f5e !important;
+  color: #fb7185 !important;
+  background: rgba(244, 63, 94, 0.1) !important;
+  margin-left: 4px !important;
+}
+
+.logout-link:hover {
+  background: #f43f5e !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3) !important;
+}
+/* Super Attractive Explore Campus Button Styling */
+a.explore-btn, 
+.explore-btn {
+  display: inline-block !important;
+  text-decoration: none !important; /* Removes purple underline */
+  background: linear-gradient(135deg, #17a2b8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  padding: 14px 32px !important;
+  border-radius: 50px !important; /* Smooth pill shape */
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4) !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  margin-top: 20px !important;
+}
+
+/* Hover Glowing & Floating Effect */
+a.explore-btn:hover, 
+.explore-btn:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.6) !important;
+  color: #ffffff !important;
+}
+/* Stylish Glowing Logout Button */
+.logout-link {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  padding: 8px 18px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4) !important;
+  transition: all 0.3s ease !important;
+  margin-left: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+}
+
+.logout-link:hover {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important;
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6) !important;
+  color: #ffffff !important;
+}
+/* Premium Floating Glass Navigation Container */
+.nav-links {
+  background: rgba(30, 41, 59, 0.7) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  padding: 6px 12px !important;
+  border-radius: 40px !important; /* Rounded Floating Capsule Shape */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 
+              inset 0 1px 1px 0 rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* Individual Navigation Buttons */
+.nav-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Hover Effect with Soft Glow */
+.nav-btn:hover {
+  color: #ffffff !important;
+  background: rgba(56, 189, 248, 0.15) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3) !important;
+}
+
+/* Active State Button */
+.nav-btn.active {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4) !important;
+}
+
+/* Login Button */
+.login-link {
+  border: 1px solid #38bdf8 !important;
+  color: #38bdf8 !important;
+  border-radius: 20px !important;
+}
+
+.login-link:hover {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+}
+
+/* Register Button */
+.register-link {
+  background: linear-gradient(135deg, #17a2b8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;
+}
+
+.register-link:hover {
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.5) !important;
+}
+
+/* Dark Mode Button */
+.dark-toggle-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 20px !important;
+}
+
+.dark-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Glowing Logout Button */
+.logout-link {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+  color: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4) !important;
+}
+
+.logout-link:hover {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important;
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6) !important;
+}
+/* Glowing Student Community Platform Badge */
+a.hero-badge,
+.hero-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #38bdf8 !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border-radius: 30px !important;
+  text-decoration: none !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  margin-bottom: 16px !important;
+  cursor: pointer !important;
+}
+
+a.hero-badge:hover,
+.hero-badge:hover {
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.4) !important;
+}
+
+.hero-badge .badge-arrow {
+  transition: transform 0.25s ease !important;
+}
+
+.hero-badge:hover .badge-arrow {
+  transform: translateX(4px) !important;
+}
+
+.badge-pulse {
+  width: 8px;
+  height: 8px;
+  background-color: #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+/* Light Theme for CampusConnect */
+
+body {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, #e0f2fe, #dbeafe) !important;
+    color: #1e293b !important;
+}
+
+section {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+nav {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+
+nav a {
+    color: #1e293b !important;
+}
+
+h1, h2, h3, p {
+    color: #1e293b;
+}
+/* Fix Hero Heading Visibility */
+
+.hero h1 {
+    color: #1e293b !important;
+}
+
+.hero p {
+    color: #475569 !important;
+}
+
+.hero h1 span {
+    color: #0284c7 !important;
+}
+/* Fix CampusConnect Heading */
+
+.hero-section h1 {
+    color: #1e293b !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.hero-section h1 span {
+    color: #0284c7 !important;
+    -webkit-text-fill-color: #0284c7 !important;
+}
+/* Fix All CampusConnect Headings */
+
+h1, h2, h3, h4 {
+    color: #1e293b !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #1e293b !important;
+}
+
+/* Home Heading */
+.hero-section h1 {
+    color: #1e293b !important;
+}
+
+/* About Heading */
+#about h2 {
+    color: #1e293b !important;
+}
+
+/* Events Heading */
+#events h2 {
+    color: #1e293b !important;
+}
+
+/* Clubs Heading */
+#clubs h2 {
+    color: #1e293b !important;
+}
+
+/* Contact Heading */
+#contact h2 {
+    color: #1e293b !important;
+}
+/* Fix dark sections and invisible headings */
+
+body {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+section {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+section h1,
+section h2,
+section h3 {
+    color: #1e293b !important;
+}
+
+section p {
+    color: #475569 !important;
+}
+
+/* Light background for events and clubs */
+
+#events,
+#clubs {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+#events h2,
+#clubs h2 {
+    color: #1e293b !important;
+}
+
+#events p,
+#clubs p {
+    color: #475569 !important;
+}
+#search-events, .search-events-section {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #1a1a1a !important;
+}
+
+#search-events * {
+    color: inherit;
+}
+/* Niche ke sabhi sections ko light white karne ke liye */
+section, .dashboard-section, .search-events-section, footer {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+}
+
+/* Text color ko theek rakhne ke liye */
+.dashboard-section *, .search-events-section * {
+    color: inherit;
+}
+/* Poori body aur sections ko light white background dene ke liye */
+body, html {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+}
+
+/* Navbar aur Header ko unka original dark/designed look dene ke liye */
+header, nav, .navbar, .top-bar {
+    background-color: #0f172a !important; /* Ya jo aapka original navbar color tha */
+    color: #ffffff !important;
+}
+
+/* Niche ke sabhi content sections ko white background dene ke liye */
+section:not(header), .search-events-section, .dashboard-section, .profile-section {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+}
+
+/* Cards (jaise profile card ya event card) ko clean rakhne ke liye */
+.search-event-card, .dashboard-card, .profile-card, .card {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #1a1a1a !important;
+}
+/* Search bar ko white aur attractive banane ke liye */
+#eventSearch, .search-box-wrapper input, input[type="text"]#eventSearch {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    border: 2px solid #3b82f6 !important; /* Ek pyara blue border */
+    border-radius: 30px !important;
+    padding: 12px 20px !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Jab user search box par click kare toh uska look aur accha ho jaye */
+#eventSearch:focus {
+    outline: none !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25) !important;
+}
+/* Update search box to match registration box style */
+#eventSearch, .search-box-wrapper input, input[type="text"]#eventSearch {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Focus state matching registration form */
+#eventSearch:focus {
+    outline: none !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+/* Coding workshop aur cultural fest wale cards ko registration box jaisi border dene ke liye */
+.search-event-card, .event-card {
+    background-color: #ffffff !important;
+    border: 1px solid #3b82f6 !important; /* Yahan light blue border set ki gayi hai */
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+}
+/* Apply student registration box container style to all main sections */
+#search-events, #dashboard, #profile, .search-events-section, .dashboard-section, .profile-section {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 3px solid #3b82f6 !important;
+    border-radius: 12px !important;
+    padding: 40px !important;
+    max-width: 800px !important;
+    margin: 40px auto !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+/* Make student profile inner card cleaner and attractive */
+.profile-card, .student-profile-box {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.08) !important;
+    padding: 30px !important;
+}
+
+/* Style inner info rows to match modern card design */
+.profile-info-box, .profile-details div {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
+    color: #1a1a1a !important;
+    transition: all 0.3s ease;
+}
+
+/* Smooth hover effect for profile info rows */
+.profile-info-box:hover, .profile-details div:hover {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Edit profile button styling */
+.profile-card .btn-primary, .edit-profile-btn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+    transition: transform 0.2s ease;
+}
+
+.profile-card .btn-primary:hover, .edit-profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+}
+/* Make student profile inner card cleaner and attractive */
+.profile-card, .student-profile-box {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.08) !important;
+    padding: 30px !important;
+}
+
+/* Style inner info rows to match modern card design */
+.profile-info-box, .profile-details div {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
+    color: #1a1a1a !important;
+    transition: all 0.3s ease;
+}
+
+/* Smooth hover effect for profile info rows */
+.profile-info-box:hover, .profile-details div:hover {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Edit profile button styling */
+.profile-card .btn-primary, .edit-profile-btn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+    transition: transform 0.2s ease;
+}
+
+.profile-card .btn-primary:hover, .edit-profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+}
+/* Target the inner container holding email, course, and college to make it light and attractive */
+.profile-card div[style*="background"], 
+.profile-card .card-body, 
+.profile-card > div:nth-child(3),
+.profile-section div div {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Ensure text inside the profile info rows is dark and readable */
+.profile-card div[style*="background"] *, 
+.profile-card .card-body *,
+.profile-section div div * {
+    color: #1a1a1a !important;
+}
+
+/* Style individual info fields nicely */
+.profile-card p, .profile-card span, .profile-details p {
+    color: #334155 !important;
+}
+/* Completely hide the footer section */
+footer, .footer, #footer {
+    display: none !important;
+}
+/* Completely hide the Find Campus Events section */
+#search-events, .search-events-section, .events-section {
+    display: none !important;
+}
+/* Force clean white background and borders for profile inner boxes and lower sections */
+.profile-card div, .profile-details div, #profile div, .dashboard-section div {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+}
+
+/* Ensure text inside profile fields is dark and clearly readable */
+.profile-card p, .profile-card span, .profile-details p, .profile-details span {
+    color: #334155 !important;
+}
+
+/* Match Student Dashboard cards layout and design exactly to College Clubs */
+.dashboard-grid, .student-dashboard-grid, .dashboard-cards {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
+    margin-top: 20px !important;
+}
+
+/* Individual Dashboard cards styling matching club cards */
+.dashboard-card, .student-dashboard .card, .dashboard-section .card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 4px solid #3b82f6 !important;
+    border-radius: 16px !important;
+    padding: 30px 20px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+    text-align: center !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Give different top border colors to dashboard cards for that colorful club look */
+.dashboard-card:nth-child(1), .student-dashboard .card:nth-child(1) { border-top-color: #3b82f6 !important; }
+.dashboard-card:nth-child(2), .student-dashboard .card:nth-child(2) { border-top-color: #ec4899 !important; }
+.dashboard-card:nth-child(3), .student-dashboard .card:nth-child(3) { border-top-color: #f97316 !important; }
+.dashboard-card:nth-child(4), .student-dashboard .card:nth-child(4) { border-top-color: #10b981 !important; }
+
+/* Hover effects */
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+}
+/* Remove extra inner borders and unwanted lines inside student profile */
+#profile *, .profile-section *, .profile-card * {
+    border: none !important;
+    outline: none !important;
+}
+
+/* Keep only clean background boxes for email, course, and college fields */
+#profile .profile-details div, 
+#profile [class*="box"], 
+.profile-section [class*="box"],
+.profile-card div[style*="background"] {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 10px !important;
+    box-shadow: none !important;
+}
+
+/* Ensure outer profile card remains neat with a single clean border */
+#profile, .profile-section, .profile-card {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+}
+/* Remove all internal borders and boxes inside the student profile */
+#profile div, .profile-section div, .profile-card div, 
+#profile .card, .profile-section .card, .profile-card .card,
+#profile span, .profile-section span {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Keep only a clean light background and single outer border for email, course, college container */
+#profile .profile-details, 
+.profile-section .profile-details, 
+#profile [class*="details"], 
+.profile-card [class*="info"] {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin-top: 15px !important;
+    box-shadow: none !important;
+}
+
+/* Ensure the main outer profile box has only one clean border */
+#profile, .profile-section, .profile-card {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+}
+/* ==========================================================
+   SUPER ATTRACTIVE STUDENT PROFILE CARD REDESIGN
+   ========================================================== */
+
+/* Main Profile Outer Container */
+#profile, .profile-section, .profile-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 24px !important;
+    padding: 45px 35px !important;
+    max-width: 550px !important;
+    margin: 40px auto !important;
+    box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.12), 0 0 15px rgba(0, 0, 0, 0.02) !important;
+    text-align: center !important;
+    transition: all 0.3s ease-in-out;
+}
+
+#profile:hover {
+    box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.2) !important;
+    transform: translateY(-3px);
+}
+
+/* Profile Avatar / Header Image Glow */
+#profile img, .profile-avatar, .profile-card img {
+    border-radius: 50% !important;
+    border: 3px solid #3b82f6 !important;
+    padding: 3px !important;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25) !important;
+    margin-bottom: 15px !important;
+}
+
+/* Student Name & Subtitle */
+#profile h2, .profile-card h2, .profile-name {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin-bottom: 5px !important;
+    letter-spacing: -0.5px !important;
+}
+
+#profile p.subtitle, .profile-card p, .profile-role {
+    color: #64748b !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    margin-bottom: 30px !important;
+}
+
+/* Individual Info Rows (Email, Course, College) styled as Sleek Cards */
+#profile .profile-details div, 
+#profile [class*="box"], 
+.profile-section [class*="box"],
+.profile-card [class*="item"],
+#profile div[style*="background"] {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 4px solid #3b82f6 !important;
+    border-radius: 14px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Hover effect on individual info rows */
+#profile .profile-details div:hover {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.08) !important;
+    transform: translateX(4px);
+}
+
+/* Text & Labels inside Profile Fields */
+#profile .profile-details div span, 
+#profile .profile-details div p,
+#profile [class*="box"] * {
+    color: #334155 !important;
+}
+
+/* Edit Profile Button Styling */
+#profile button, .profile-card button, .edit-profile-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border
+    /* ==========================================================
+   SUPER ATTRACTIVE STUDENT DASHBOARD REDESIGN
+   ========================================================== */
+
+/* Main Outer Dashboard Box Styling */
+.dashboard-section, .student-dashboard {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 24px !important;
+    padding: 40px !important;
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.05) !important;
+    max-width: 1100px !important;
+    margin: 40px auto !important;
+}
+
+/* Header Text Styling */
+.dashboard-section h2, .student-dashboard h2 {
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    text-align: center !important;
+    margin-bottom: 8px !important;
+}
+
+.dashboard-section p, .student-dashboard p {
+    color: #64748b !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    margin-bottom: 35px !important;
+}
+
+/* Grid Layout for Cards - Clean 3 Columns */
+.dashboard-grid, .student-dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+    gap: 25px !important;
+    align-items: stretch !important;
+}
+
+/* Individual Card Styling matching College Clubs design */
+.dashboard-card, .student-dashboard .card, .dashboard-section .card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 18px !important;
+    padding:
+    /* ==========================================================
+   PERFECT FLEX ALIGNMENT FOR STUDENT DASHBOARD CARDS
+   ========================================================== */
+
+/* Dashboard Grid Container ko properly align karne ke liye */
+.dashboard-grid, .student-dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 25px !important;
+    align-items: stretch !important;
+    margin-top: 25px !important;
+}
+
+/* Har card ko flex layout dena taaki button hamesha niche fix rahe */
+.dashboard-card, .student-dashboard .card, .dashboard-section .card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 18px !important;
+    padding: 30px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    text-align: center !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Multi-colored top borders (jaise College Clubs section me hain) */
+.dashboard-card:nth-child(1), .student-dashboard .card:nth-child(1) { border-top-color: #3b82f6 !important; }
+.dashboard-card:nth-child(2), .student-dashboard .card:nth-child(2) { border-top-color: #ec4899 !important; }
+.dashboard-card:nth-child(3), .student-dashboard .card:nth-child(3) { border-top-color: #f97316 !important; }
+.dashboard-card:nth-child(4), .student-dashboard .card:nth-child(4) { border-top-color: #10b981 !important; }
+
+/* Card text content wrapper taaki spacing barabar rahe */
+.dashboard-card .card-content, .student-dashboard .card div:not(button) {
+    flex-grow: 1 !important;
+}
+
+/* Buttons ko bilkul neatly align aur attractive banane ke liye */
+.dashboard-card button, .dashboard-card .btn, .student-dashboard button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    margin-top: 20px !important;
+    width: 100% !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+    transition: all 0.3s ease !important;
+}
+
+.dashboard-card button:hover, .student-dashboard button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Hover effect on cards */
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08) !important;
+}
+/* ==========================================================
+   ULTIMATE FIXED GRID FOR STUDENT DASHBOARD
+   ========================================================== */
+
+/* Dashboard main container box */
+section.student-dashboard, .dashboard-section {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 24px !important;
+    padding: 40px !important;
+    max-width: 1100px !important;
+    margin: 40px auto !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Sabhi cards ko row me 3-3 set karne ka pakka tareeka */
+.dashboard-grid, .student-dashboard .grid, div[class*="dashboard"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+}
+
+/* Har ek card ka fixed size aur alignment */
+.dashboard-card, .student-dashboard .card, .dashboard-section > div > div {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 16px !important;
+    padding: 30px 20px !important;
+    flex: 1 1 280px !important;
+    max-width: 320px !important;
+    min-height: 240px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Colorful top borders */
+.dashboard-card:nth-child(1), .student-dashboard .card:nth-child(1) { border-top-color: #3b82f6 !important; }
+.dashboard-card:nth-child(2), .student-dashboard .card:nth-child(2) { border-top-color: #ec4899 !important; }
+.dashboard-card:nth-child(3), .student-dashboard .card:nth-child(3) { border-top-color: #f97316 !important; }
+.dashboard-card:nth-child(4), .student-dashboard .card:nth-child(4) { border-top-color: #10b981 !important; }
+
+/* Buttons ko ek dam niche aur line me fix karne ke liye */
+.dashboard-card button, .student-dashboard button, .dashboard-section button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    margin-top: auto !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2) !important;
+}
+/* ==========================================================
+   FINAL BULLETPROOF DASHBOARD STYLING (MATCHING CLUBS)
+   ========================================================== */
+
+.dashboard-section {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 24px !important;
+    padding: 50px 40px !important;
+    max-width: 1200px !important;
+    margin: 40px auto !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04) !important;
+}
+
+.dashboard-section h2 {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+}
+
+.dashboard-section > p {
+    color: #64748b !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    margin-bottom: 40px !important;
+}
+
+/* Grid layout matching College Clubs */
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 25px !important;
+    justify-content: center !important;
+}
+
+/* Individual card styling with multi-colored top borders */
+.dashboard-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 18px !important;
+    padding: 35px 25px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Different top border colors for each card */
+.dashboard-card:nth-child(1) { border-top-color: #3b82f6 !important; }
+.dashboard-card:nth-child(2) { border-top-color: #ec4899 !important; }
+.dashboard-card:nth-child(3) { border-top-color: #f97316 !important; }
+.dashboard-card:nth-child(4) { border-top-color: #10b981 !important; }
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(59, 130, 246, 0.12) !important;
+}
+
+.dashboard-card h3 {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin: 15px 0 10px 0 !important;
+}
+
+.dashboard-card p {
+    color: #64748b !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 25px !important;
+}
+
+/* Perfectly aligned buttons */
+.dashboard-card .event-btn, .dashboard-card button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    margin-top: auto !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+}
+/* ==========================================================
+   SUPER ATTRACTIVE PREMIUM DASHBOARD REDESIGN
+   ========================================================== */
+
+.dashboard-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: 28px !important;
+    padding: 50px 40px !important;
+    max-width: 1200px !important;
+    margin: 40px auto !important;
+    box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.1) !important;
+}
+
+.dashboard-section h2 {
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    text-align: center !important;
+    letter-spacing: -0.5px !important;
+    margin-bottom: 12px !important;
+}
+
+.dashboard-section > p {
+    color: #64748b !important;
+    text-align: center !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    margin-bottom: 45px !important;
+}
+
+/* Grid layout */
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 30px !important;
+    justify-content: center !important;
+}
+/* ==========================================================
+   ERROR-FREE DASHBOARD & CONTACT SECTION STYLING
+   ========================================================== */
+
+/* Dashboard Cards Layout & Styling */
+.dashboard-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 18px !important;
+    padding: 35px 25px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Dashboard Cards Subtext & Titles */
+.dashboard-card p, 
+.student-dashboard .card p, 
+.dashboard-section .card p {
+    color: #334155 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 25px !important;
+}
+
+.dashboard-card h3, 
+.student-dashboard .card h3 {
+    color: #0f172a !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+}
+
+/* Contact / Have a Question Section - Light Background Fix */
+#contact.contact-section, 
+section.contact-section, 
+.contact-section {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    padding: 60px 20px !important;
+}
+
+#contact .contact-card, 
+.contact-section .contact-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+    color: #0f172a !important;
+    padding: 40px !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+#contact h2, .contact-section h2 {
+    color: #0f172a !important;
+}
+
+#contact p, .contact-section p {
+    color: #475569 !important;
+}
+.dashboard-card p, .student-dashboard .card p {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+/* ==========================================================
+   COMPACT & PROFESSIONAL STUDENT PROFILE REDESIGN
+   ========================================================== */
+
+.profile-section, .profile-card-wrapper, .student-profile-container {
+    max-width: 550px !important;
+    margin: 30px auto !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 24px !important;
+    padding: 35px 30px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 18px !important; /* Elements ke beech ka gap bilkul perfect rakhega */
+}
+
+/* Profile Heading */
+.profile-section h2, .profile-card-wrapper h2 {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin-bottom: 5px !important;
+}
+
+/* Profile Info Rows */
+.profile-card-wrapper div, .profile-section div, .profile-info-item {
+    width: 100% !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 12px 18px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 8px !important;
+}
+
+.profile-card-wrapper label, .profile-section label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.profile-card-wrapper p, .profile-section p {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+}
+/* ==========================================================
+   ULTIMATE FIX FOR STUDENT PROFILE CARD SPACING & LAYOUT
+   ========================================================== */
+
+.profile-section, .profile-card-wrapper, .student-profile-container, .profile-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 14px !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-width: 500px !important;
+    margin: 30px auto !important;
+    padding: 30px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Fix individual rows inside profile */
+.profile-section div, .profile-card-wrapper div, .profile-card div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 15px !important;
+    width: 100% !important;
+    padding: 10px 15px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    margin: 4px 0 !important;
+}
+
+.profile-section label, .profile-card-wrapper label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    min-width: 80px !important;
+}
+
+.profile-section p, .profile-card-wrapper p {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+}
+/* ==========================================================
+   PERFECT COMPACT DASHBOARD CARDS STYLING
+   ========================================================== */
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 20px !important;
+    max-width: 1100px !important;
+    margin: 0 auto !important;
+    padding: 30px 20px !important;
+}
+
+.dashboard-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 16px !important;
+    padding: 30px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+}
+
+.dashboard-card p {
+    color: #475569 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    margin-bottom: 20px !important;
+}
+
+.dashboard-card h3 {
+    color: #0f172a !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px !important;
+}
+/* ==========================================================
+   FIXING PROFILE CARD LAYOUT (VERTICAL & CLEAN)
+   ========================================================== */
+#profile.profile-section, .profile-section {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 50px 20px !important;
+    background: #ffffff !important;
+}
+
+.profile-card-wrapper, .profile-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 6px solid #3b82f6 !important;
+    border-radius: 20px !important;
+    padding: 35px 25px !important;
+    max-width: 480px !important;
+    width: 100% !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+    gap: 20px !important;
+}
+
+.profile-info-grid, .profile-card-wrapper > div:not(.profile-header):not(.profile-avatar-wrapper) {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+}
+
+.info-item {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 12px 18px !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+}
+
+.profile-btn {
+    width: 100% !important;
+    margin-top: 10px !important;
+}
+/* ==========================================================
+   STUDENT DASHBOARD ATTRACTIVE & WORKING STYLING
+   ========================================================== */
+.dashboard-section {
+    background: #ffffff !important;
+    padding: 60px 20px !important;
+}
+
+.dashboard-section h2 {
+    color: #0f172a !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+}
+
+.dashboard-section > p {
+    color: #475569 !important;
+    font-size: 15px !important;
+    text-align: center !important;
+    margin-bottom: 40px !important;
+}
+
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+    gap: 25px !important;
+    max-width: 1100px !important;
+    margin: 0 auto !important;
+}
+
+.dashboard-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 5px solid #3b82f6 !important;
+    border-radius: 18px !important;
+    padding: 30px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04) !important;
+    transition: transform 0.3s ease !important;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px) !important;
+}
+
+.dashboard-card h3 {
+    color: #0f172a !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+}
+
+.dashboard-card p {
+    color: #334155 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    margin-bottom: 20px !important;
+}
+
+/* Working Buttons Styling */
+.dashboard-card .event-btn, .dashboard-card button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+    width: 100% !important;
+}
+section {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    margin: 20px auto;
+    max-width: 1200px;
+    box-shadow: 0 14px 36px rgba(37, 99, 235, 0.08);
+}
+/* Super Attractive Light Gradient Background */
+html, body {
+    min-height: 100vh !important;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 30%, #ede9fe 68%, #ccfbf1 100%) !important;
+    background-attachment: fixed !important;
+    color: #0f172a;
+}
+
+/* Purane solid section backgrounds ko transparent karne ke liye */
+.hero, .about, .events, .clubs, .contact, .registration-section, #websiteContent, section {
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 22px !important;
+    margin: 22px auto !important;
+    max-width: 1180px !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.08) !important;
+}
+
+/* Hero section ko aur chamakdar light glow dene ke liye */
+.hero {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.85) 0%, rgba(237, 233, 254, 0.85) 100%) !important;
+}
+nav a,
+nav div {
+  color: #0f172a !important;
+}
+
+nav a[href="#registration"],
+nav a[id*="Btn"],
+nav button {
+  color: #ffffff !important;
+}
+/* Remove outer background box behind Connect, Discover, and Grow cards */
+#about > div:has(.connect, .discover, .grow),
+#about [class*="wrapper"]:has([class*="connect"]),
+#about [class*="container"]:has([class*="discover"]),
+#about [class*="box"]:has([class*="grow"]),
+#about [class*="card-group"],
+#about [class*="features-box"],
+#about [class*="about-box"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}

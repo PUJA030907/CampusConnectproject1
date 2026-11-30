@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Connect</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+<style id="campus-light-theme">
+  html, body {
+    min-height: 100vh !important;
+    background-color: #f4f8ff !important;
+    background-image:
+      radial-gradient(circle at 10% 14%, rgba(56, 189, 248, 0.34) 0%, transparent 40%),
+      radial-gradient(circle at 90% 12%, rgba(167, 139, 250, 0.32) 0%, transparent 42%),
+      radial-gradient(circle at 82% 86%, rgba(45, 212, 191, 0.32) 0%, transparent 45%),
+      radial-gradient(circle at 18% 84%, rgba(244, 114, 182, 0.22) 0%, transparent 42%),
+      linear-gradient(125deg, #e0f2fe 0%, #f5f3ff 48%, #ecfeff 100%) !important;
+    background-attachment: fixed !important;
+    color: #0f172a !important;
+  }
+
+  /* Saare sections, IDs aur outer wrappers ko transparent karein (top se bottom tak) */
+  body > section,
+  body > div,
+  section,
+  header,
+  main,
+  footer,
+  #websiteContent,
+  #websiteContent > section,
+  #websiteContent > div,
+  #login-section,
+  #about,
+  #events,
+  #search-events,
+  #clubs,
+  #registration,
+  #student-registration,
+  #contact,
+  [id*="club"],
+  [id*="reg"],
+  [id*="contact"],
+  [id*="question"],
+  [class*="section"],
+  [class*="hero"],
+  [class*="about"],
+  [class*="club"],
+  [class*="reg"],
+  [class*="contact"],
+  [class*="question"],
+  [class*="container"],
+  [class*="wrapper"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Forms aur cards ko clean white frosted glass look dein */
+  form,
+  .card,
+  [class*="card"],
+  [class*="box"] {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.76) 100%) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 20px !important;
+    box-shadow:
+      0 14px 34px rgba(37, 99, 235, 0.10),
+      0 4px 12px rgba(139, 92, 246, 0.06) !important;
+  }
+</style>
+<style id="campus-attractive-navbar">
+  /* Light glass navigation bar */
+  nav,
+  header nav,
+  [class*="nav"],
+  [id*="nav"] {
+    background: linear-gradient(90deg, rgba(224, 242, 254, 0.92) 0%, rgba(237, 233, 254, 0.92) 52%, rgba(204, 251, 241, 0.92) 100%) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.10) !important;
+  }
+
+  /* Brand title and accent color */
+  nav > div:first-child,
+  nav > div:first-child *,
+  nav .logo,
+  nav .brand {
+    color: #0f172a !important;
+  }
+
+  nav > div:first-child span {
+    color: #2563eb !important;
+  }
+
+  /* Light pill buttons for navigation links */
+  nav a[href^="#"],
+  nav ul li a {
+    background: rgba(255, 255, 255, 0.72) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(59, 130, 246, 0.22) !important;
+    border-radius: 999px !important;
+    padding: 7px 15px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08) !important;
+    transition: all 0.2s ease !important;
+  }
+
+  nav a[href^="#"]:hover,
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #1d4ed8 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.15) !important;
+  }
+
+  /* Action buttons for login, logout, and registration */
+  #navLoginBtn,
+  #navLogoutBtn,
+  nav a[href="#registration"],
+  nav button {
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    border-radius: 999px !important;
+    padding: 7px 16px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.22) !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Clear inline background styles on outer layout containers
+    document.querySelectorAll("section, div").forEach((el) => {
+      if (
+        !el.closest("nav") &&
+        !el.closest("form") &&
+        el.tagName !== "FORM" &&
+        !el.className.toLowerCase().includes("card") &&
+        !el.className.toLowerCase().includes("box") &&
+        el.id !== "loginResult"
+      ) {
+        el.style.setProperty("background", "transparent", "important");
+        el.style.setProperty("background-color", "transparent", "important");
+        el.style.setProperty("background-image", "none", "important");
+      }
+    });
+
+    // Clear inline background styles on non-button navbar elements
+    document.querySelectorAll("nav, nav *").forEach((el) => {
+      if (
+        el.id === "navLoginBtn" ||
+        el.id === "navLogoutBtn" ||
+        el.getAttribute("href") === "#registration" ||
+        el.tagName === "BUTTON"
+      ) {
+        return;
+      }
+      if (el.tagName === "A" || el.tagName === "DIV" || el.tagName === "NAV") {
+        el.style.removeProperty("background");
+        el.style.removeProperty("background-color");
+      }
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("section, div").forEach((el) => {
+      if (
+        !el.closest("nav") &&
+        !el.closest("form") &&
+        el.tagName !== "FORM" &&
+        !el.className.toLowerCase().includes("card") &&
+        !el.className.toLowerCase().includes("box") &&
+        el.id !== "loginResult"
+      ) {
+        el.style.setProperty("background", "transparent", "important");
+        el.style.setProperty("background-color", "transparent", "important");
+        el.style.setProperty("background-image", "none", "important");
+      }
+    });
+  });
+</script>
+<style id="campus-profile-final">
+  .campus-profile-card {
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 24px auto !important;
+    padding: 24px 22px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.88) 55%, rgba(245, 243, 255, 0.90) 100%) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow:
+      0 14px 32px rgba(37, 99, 235, 0.10),
+      0 4px 12px rgba(139, 92, 246, 0.06) !important;
+  }
+
+  .campus-profile-card * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .campus-profile-card div,
+  .campus-profile-card section {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .campus-profile-card p {
+    background: rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    border-radius: 12px !important;
+    padding: 9px 13px !important;
+    margin: 7px 0 !important;
+    font-size: 14px !important;
+  }
+
+  .campus-profile-card button {
+    width: 100% !important;
+    margin-top: 14px !important;
+    padding: 11px 18px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 55%, #6366f1 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.24) !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Locate the Student Profile heading and attach the compact card class to its container
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, div, p"));
+    const profileHeading = headings.find(
+      (el) => el.textContent && el.textContent.trim().toLowerCase() === "student profile"
+    );
+
+    if (profileHeading) {
+      const container =
+        profileHeading.closest("section") ||
+        profileHeading.closest("[id*='profile']") ||
+        profileHeading.parentElement;
+
+      if (container) {
+        container.classList.add("campus-profile-card");
+        container.style.setProperty("max-width", "440px", "important");
+        container.style.setProperty("margin", "24px auto", "important");
+      }
+    }
+  });
+</script>
+<style id="campus-profile-restore-attractive">
+  /* Force Student Profile section to remain visible and centered */
+  #profile,
+  section#profile {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 28px auto !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Main attractive light pastel-glass card */
+  #profile > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 24px 20px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 55%, rgba(245, 243, 255, 0.94) 100%) !important;
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.11), 0 4px 12px rgba(139, 92, 246, 0.06) !important;
+  }
+
+  /* Remove stray blue lines/borders inside profile */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+  }
+
+  /* Clean row styling for Email, Course, and College */
+  #profile p,
+  #profile span {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Attractive gradient button */
+  #profile button {
+    display: inline-block !important;
+    width: 100% !important;
+    margin-top: 14px !important;
+    padding: 11px 18px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 55%, #6366f1 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.24) !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const profileSection = document.getElementById("profile");
+    if (profileSection) {
+      profileSection.style.setProperty("display", "block", "important");
+      profileSection.style.setProperty("visibility", "visible", "important");
+      profileSection.style.setProperty("opacity", "1", "important");
+
+      // Strip stray borders while keeping layout intact
+      profileSection.querySelectorAll("*").forEach((el) => {
+        el.style.border = "none";
+        el.style.borderLeft = "none";
+        el.style.borderRight = "none";
+        el.style.borderTop = "none";
+        el.style.borderBottom = "none";
+        el.style.outline = "none";
+      });
+    }
+  });
+</script>
+</head>
+
+<body>
+
+  <!-- Navigation Header -->
+  <nav style="display: flex; align-items: center; justify-content: space-between; padding: 15px 40px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;">
+    
+    <!-- Logo / Brand Name -->
+    <div style="font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">
+        Campus <span style="color: #3b82f6;">Connect</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <div style="display: flex; align-items: center; gap: 25px;">
+        <a href="#" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s;">Home</a>
+        <a href="#about" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s;">About</a>
+        <a href="#search-events" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s;">Events</a>
+        <a href="#clubs" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s;">Clubs</a>
+        <a href="#contact" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s;">Contact</a>
+    </div>
+
+    <!-- Right Side Login/Register Buttons -->
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <a id="navLoginBtn" href="#login-section" style="background: transparent; color: #ffffff; border: 1px solid ...">Login</a>
+        <a id="navLogoutBtn" href="javascript:void(0)" onclick="handleLogout()" style="display: none; background: #ef4444; color: #ffffff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600;">Logout</a>
+        <a href="#registration" style="background: #3b82f6; color: #ffffff; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);">Register</a>
+    </div>
+
+</nav>
+
+
+    <!-- Home Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-content">
+      <a href="#about" class="hero-badge">
+          <span class="badge-pulse"></span>
+          <span class="badge-icon">🎓</span> Student Community Platform
+          <span class="badge-arrow">→</span>
+        </a>
+      <h1>Welcome to <span class="highlight">Campus Connect</span></h1>
+      <p>Connect with students, discover exciting college events, join active clubs, and make the most of your campus life.</p>
+      <div class="hero-buttons">
+        <a href="#search-events" style="display: inline-block; background: #3b82f6; color: #ffffff; padding: 12px 28px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);">
+    Explore Campus 🚀
+</a>
+      </div>
+    </div>
+  </section>
+
+<!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="about-header">
+      <h2>About <span class="highlight-text">CampusConnect</span></h2>
+      <p class="about-subtitle">CampusConnect is a vibrant student community platform where students can discover college events, join active clubs, register for activities, and build lifelong connections.</p>
+    </div>
+
+    <div class="about-boxes">
+      <div class="about-card connect-card" onclick="connectFeature()">
+        <div class="card-icon-wrapper">🎓</div>
+        <h3>Connect</h3>
+        <p>Connect with fellow students, build your network, and grow your campus community.</p>
+      </div>
+
+      <div class="about-card discover-card" onclick="document.getElementById('search-events').scrollIntoView({behavior: 'smooth'});">
+    <div class="card-icon-wrapper">📅</div>
+    <h3>Discover</h3>
+    <p>Explore upcoming college events, technical workshops, and cultural activities easily.</p>
+</div>
+
+      <div class="about-card grow-card" onclick="growFeature()">
+        <div class="card-icon-wrapper">🚀</div>
+        <h3>Grow</h3>
+        <p>Participate in team activities, gain hands-on experience, and develop new skills.</p>
+      </div>
+    </div>
+</section>
+<!-- Events Section -->
+  <section id="events" class="events-section">
+    <div class="events-header">
+      <h2>Upcoming <span class="highlight-text">Events</span></h2>
+      <p class="events-subtitle">Participate in exciting campus events, boost your skills, and compete with fellow students.</p>
+    </div>
+
+    <div class="events-container">
+      <div class="event-card tech-card">
+        <div class="event-icon-wrapper">💻</div>
+        <h3>Tech Fest</h3>
+        <p>Learn new technologies, build awesome projects, and participate in coding competitions.</p>
+        <button class="event-btn" onclick="alert('Tech Fest Registration')">Register Now 🚀</button>
+      </div>
+
+      <div class="event-card cultural-card">
+        <div class="event-icon-wrapper">🎭</div>
+        <h3>Cultural Fest</h3>
+        <p>Enjoy music, dance, drama performances, and showcase your creative talents.</p>
+        <button class="event-btn" onclick="alert('Cultural Fest Registration')">Register Now 🚀</button>
+      </div>
+
+      <div class="event-card sports-card">
+        <div class="event-icon-wrapper">🏆</div>
+        <h3>Sports Day</h3>
+        <p>Take part in different sports, fitness challenges, and outdoor athletic activities.</p>
+        <button class="event-btn" onclick="alert('Sports Day Registration')">Register Now 🚀</button>
+      </div>
+    </div>
+  </section>
+
+
+<!-- College Clubs Section -->
+  <section id="clubs" class="clubs-section">
+    <div class="clubs-header">
+      <h2>College <span class="highlight-text">Clubs</span></h2>
+      <p class="clubs-subtitle">Join vibrant student clubs, collaborate on exciting projects, and follow your passions.</p>
+    </div>
+
+    <div class="clubs-container">
+      <div class="club-card coding-card">
+        <div class="club-icon-wrapper">💻</div>
+        <h3>Coding Club</h3>
+        <p>Improve your programming, build real-world software, and master coding skills.</p>
+        <button class="club-btn" onclick="joinClub('Coding Club')">Join Club ✨</button>
+      </div>
+
+      <div class="club-card art-card">
+        <div class="club-icon-wrapper">🎨</div>
+        <h3>Art Club</h3>
+        <p>Showcase your creativity through painting, digital art, UI design, and crafts.</p>
+        <button class="club-btn" onclick="joinClub('Art Club')">Join Club ✨</button>
+      </div>
+
+      <div class="club-card sports-card">
+        <div class="club-icon-wrapper">🏃</div>
+        <h3>Sports Club</h3>
+        <p>Take part in competitive sports leagues, fitness activities, and team training.</p>
+        <button class="club-btn" onclick="joinClub('Sports Club')">Join Club ✨</button>
+      </div>
+    </div>
+  </section>
+  
+   <!-- Student Login Section -->
+<section id="login-section" style="padding: 40px 20px; background: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div style="max-width: 400px; width: 100%; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+        <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 25px;">Student Login</h2>
+        
+        <!-- Form bina onsubmit ke taaki page reload na ho -->
+        <form id="loginForm" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 15px;">
+    <input type="text" id="loginName" placeholder="Enter your name" style="display: block; width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; background: #ffffff; color: #0f172a; box-sizing: border-box;">
+
+    <input type="email" id="loginEmail" placeholder="Enter your email" style="display: block; width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; background: #ffffff; color: #0f172a; box-sizing: border-box;">
+
+    <input type="password" id="loginPassword" placeholder="Enter password (optional)" style="display: block; width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; background: #ffffff; color: #0f172a; box-sizing: border-box;">
+
+    <div style="text-align: right; margin-top: -5px;">
+        <a href="javascript:void(0)" onclick="handleLogin()" style="font-size: 13px; color: #3b82f6; text-decoration: none; font-weight: 500;">Forgot Password?</a>
+    </div>
+
+    <button type="button" onclick="handleLogin()" style="display: block; width: 100%; background: #3b82f6; color: #ffffff; border: none; border-radius: 8px; padding: 12px; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 6px;">Login</button>
+</form>
+        
+        <!-- Success message green box -->
+        <div id="loginResult" style="margin-top: 15px; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 600; display: none;"></div>
+        <script>
+function handleLogin() {
+    const nameInput = document.getElementById('loginName');
+    const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Student';
+    const messageText = `Welcome, ${name}! Login successful.`;
+
+    const resultElement = document.getElementById('loginResult');
+    if (resultElement) {
+        resultElement.style.display = 'block';
+        resultElement.style.backgroundColor = '#dcfce7';
+        resultElement.style.color = '#15803d';
+        resultElement.style.border = '1px solid #86efac';
+        resultElement.innerText = messageText;
+    }
+
+    alert(messageText);
+const navLoginBtn = document.getElementById('navLoginBtn');
+    if (navLoginBtn) {
+        navLoginBtn.style.setProperty('display', 'none', 'important');
+        navLoginBtn.setAttribute('hidden', 'true');
+    }
+
+    document.querySelectorAll('nav a[href="#login-section"], a[href="#login-section"]').forEach((el) => {
+        if (el.id !== 'navLogoutBtn') {
+            el.style.setProperty('display', 'none', 'important');
+        }
+    });
+
+    const navLogoutBtn = document.getElementById('navLogoutBtn');
+    if (navLogoutBtn) {
+        navLogoutBtn.removeAttribute('hidden');
+        navLogoutBtn.style.setProperty('display', 'inline-block', 'important');
+    }
+    const loginSection = document.getElementById('login-section');
+    if (loginSection) {
+        loginSection.style.display = 'none';
+    }
+
+    const websiteContent = document.getElementById('websiteContent');
+    if (websiteContent) {
+        websiteContent.style.display = 'block';
+    }
+}
+</script>
+
+</section>
+
+<!-- Event Registration Section -->
+<section id="registration" class="registration-section">
+
+    <h2>Event Registration</h2>
+
+    <form onsubmit="registerStudent(event)">
+
+        <input
+            type="text"
+            id="regName"
+            placeholder="Enter your name"
+            required
+        >
+
+        <input
+            type="email"
+            id="regEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <select id="eventName" required>
+            <option value="">Select Event</option>
+            <option value="Tech Fest">Tech Fest</option>
+            <option value="Cultural Fest">Cultural Fest</option>
+            <option value="Sports Day">Sports Day</option>
+        </select>
+
+        <button type="submit">
+            Register Now
+        </button>
+
+    </form>
+
+</section>
+
+<!-- Registration Section -->
+<section id="registration">
+    <h2>Student Registration</h2>
+
+    <form onsubmit="registerStudent(event)">
+        <input type="text" id="regName" placeholder="Full Name" required>
+
+        <input type="email" id="regEmail" placeholder="Email Address" required>
+
+        <input type="text" id="regCourse" placeholder="Course (e.g. BCA)" required>
+
+        <input type="text" id="regCollege" placeholder="College Name" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="registerResult"></p>
+</section>
+
+<section id="profile">
+  <div id="loginMatchProfileCard">
+    <h2>Student Profile</h2>
+
+    <div id="profileViewMode">
+      <div class="login-style-box">
+        <span class="login-style-label">Email</span>
+        <p id="profileEmail" class="login-style-value">student@email.com</p>
+      </div>
+
+      <div class="login-style-box">
+        <span class="login-style-label">Course</span>
+        <p id="profileCourse" class="login-style-value">BCA</p>
+      </div>
+
+      <div class="login-style-box">
+        <span class="login-style-label">College</span>
+        <p id="profileCollege" class="login-style-value">My College</p>
+      </div>
+
+      <button id="editProfileStartBtn" type="button" class="login-style-btn">Edit Profile</button>
+    </div>
+
+    <div id="profileEditMode" style="display: none;">
+      <div class="login-style-box">
+        <label class="login-style-label" for="editEmailInput">Email</label>
+        <input id="editEmailInput" type="text" class="login-style-input" />
+      </div>
+
+      <div class="login-style-box">
+        <label class="login-style-label" for="editCourseInput">Course</label>
+        <input id="editCourseInput" type="text" class="login-style-input" />
+      </div>
+
+      <div class="login-style-box">
+        <label class="login-style-label" for="editCollegeInput">College</label>
+        <input id="editCollegeInput" type="text" class="login-style-input" />
+      </div>
+
+      <button id="saveProfileDoneBtn" type="button" class="login-style-btn">Save Profile</button>
+    </div>
+  </div>
+</section>
+
+<style id="profile-card-and-editor-css">
+  /* Match Student Login card style and remove stray blue lines */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #profile {
+    display: block !important;
+    padding: 36px 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #loginMatchProfileCard {
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 26px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.94) 0%, rgba(235, 241, 255, 0.90) 100%) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+    text-align: center !important;
+  }
+
+  #loginMatchProfileCard h2 {
+    margin: 0 0 22px 0 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #loginMatchProfileCard .login-style-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  #loginMatchProfileCard .login-style-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+  }
+
+  #loginMatchProfileCard .login-style-value,
+  #loginMatchProfileCard .login-style-input {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1f2937 !important;
+    background: transparent !important;
+    text-align: left !important;
+  }
+
+  #loginMatchProfileCard .login-style-btn {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    background: #1d88e5 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(29, 136, 229, 0.25) !important;
+  }
+</style>
+
+<script>
+  // Inline profile editor logic
+  (function () {
+    function bindProfileEditorEvents() {
+      const openBtn = document.getElementById("btnOpenProfileEditor");
+      const saveBtn = document.getElementById("btnSaveProfileEditor");
+
+      if (openBtn && !openBtn.dataset.bound) {
+        openBtn.dataset.bound = "1";
+        openBtn.addEventListener("click", function () {
+          document.getElementById("editEmailInput").value = document.getElementById("profileEmail").textContent.trim();
+          document.getElementById("editCourseInput").value = document.getElementById("profileCourse").textContent.trim();
+          document.getElementById("editCollegeInput").value = document.getElementById("profileCollege").textContent.trim();
+
+          document.getElementById("profileViewMode").style.display = "none";
+          document.getElementById("profileEditMode").style.display = "block";
+        });
+      }
+
+      if (saveBtn && !saveBtn.dataset.bound) {
+        saveBtn.dataset.bound = "1";
+        saveBtn.addEventListener("click", function () {
+          const emailVal = document.getElementById("editEmailInput").value.trim();
+          const courseVal = document.getElementById("editCourseInput").value.trim();
+          const collegeVal = document.getElementById("editCollegeInput").value.trim();
+
+          if (emailVal) document.getElementById("profileEmail").textContent = emailVal;
+          if (courseVal) document.getElementById("profileCourse").textContent = courseVal;
+          if (collegeVal) document.getElementById("profileCollege").textContent = collegeVal;
+
+          document.getElementById("profileEditMode").style.display = "none";
+          document.getElementById("profileViewMode").style.display = "block";
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindProfileEditorEvents);
+    } else {
+      bindProfileEditorEvents();
+    }
+  })();
+</script>s
+
+
+<!-- Find Campus Events Section -->
+<section id="search-events" style="display: block !important; visibility: visible !important; width: 100%; padding: 50px 20px; background: #ffffff; margin-bottom: 20px;">
+    <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+        <h2 style="font-size: 30px; font-weight: bold; color: #1e293b; margin-bottom: 10px;">Find Campus Events</h2>
+        <p style="font-size: 16px; color: #64748b; margin-bottom: 30px;">Explore and register for upcoming college events and workshops.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: left;">
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #3b82f6; border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 18px; color: #1e293b; margin-bottom: 8px;">Coding Workshop</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Learn web development basics.</p>
+                <button onclick="eventRegister('Coding Workshop')" style="background: #3b82f6; color: #fff; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold;">Register Now</button>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #ec4899; border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 18px; color: #1e293b; margin-bottom: 8px;">Cultural Fest</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Enjoy music and dance events.</p>
+                <button onclick="eventRegister('Cultural Fest')" style="background: #ec4899; color: #fff; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold;">Register Now</button>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #f59e0b; border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 18px; color: #1e293b; margin-bottom: 8px;">Sports Day</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Participate in sports activities.</p>
+                <button onclick="eventRegister('Sports Day')" style="background: #f59e0b; color: #fff; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold;">Register Now</button>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #8b5cf6; border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 18px; color: #1e293b; margin-bottom: 8px;">Photography</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Showcase your photography skills.</p>
+                <button onclick="eventRegister('Photography Competition')" style="background: #8b5cf6; color: #fff; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold;">Register Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- Student Dashboard Section -->
+<!-- 100% Working & Attractive Student Dashboard Section -->
+<section class="dashboard-section" style="background: #ffffff !important; padding: 60px 20px !important; text-align: center !important;">
+    <div style="max-width: 1100px !important; margin: 0 auto !important;">
+        
+        <!-- Section Heading -->
+        <h2 style="color: #0f172a !important; font-size: 32px !important; font-weight: 700 !important; margin-bottom: 10px !important;">Student Dashboard</h2>
+        <p style="color: #475569 !important; font-size: 15px !important; font-weight: 500 !important; margin-bottom: 40px !important;">Manage your student profile, track upcoming events, and stay updated with campus notifications.</p>
+        
+        <!-- Cards Grid -->
+        <div style="display: grid !important; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; gap: 25px !important;">
+            
+            <!-- 1. Profile Card -->
+            <div style="background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-top: 5px solid #3b82f6 !important; border-radius: 18px !important; padding: 30px 20px !important; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04) !important;">
+                <div style="font-size: 32px; margin-bottom: 12px;">👤</div>
+                <h3 style="color: #0f172a !important; font-size: 20px !important; font-weight: 700 !important; margin-bottom: 8px !important;">Profile</h3>
+                <p style="color: #334155 !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.5 !important; margin-bottom: 20px !important;">View and manage your student profile details.</p>
+                <button onclick="location.href='#profile'" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; color: #ffffff !important; border: none !important; border-radius: 10px !important; padding: 10px 20px !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer !important; width: 100% !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;">View Profile</button>
+            </div>
+
+            <!-- 2. Events Card -->
+            <div style="background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-top: 5px solid #3b82f6 !important; border-radius: 18px !important; padding: 30px 20px !important; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04) !important;">
+                <div style="font-size: 32px; margin-bottom: 12px;">📅</div>
+                <h3 style="color: #0f172a !important; font-size: 20px !important; font-weight: 700 !important; margin-bottom: 8px !important;">Events</h3>
+                <p style="color: #334155 !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.5 !important; margin-bottom: 20px !important;">Check registered upcoming college events.</p>
+                <button onclick="window.scrollTo({ top: document.getElementById('search-events').offsetTop - 50, behavior: 'smooth' });" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; color: #ffffff !important; border: none !important; border-radius: 10px !important; padding: 10px 20px !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer !important; width: 100% !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;">View Events</button>
+            </div>
+
+            <!-- 3. Clubs Card -->
+            <div style="background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-top: 5px solid #3b82f6 !important; border-radius: 18px !important; padding: 30px 20px !important; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04) !important;">
+                <div style="font-size: 32px; margin-bottom: 12px;">🏛️</div>
+                <h3 style="color: #0f172a !important; font-size: 20px !important; font-weight: 700 !important; margin-bottom: 8px !important;">Clubs</h3>
+                <p style="color: #334155 !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.5 !important; margin-bottom: 20px !important;">Explore enrolled clubs and community groups.</p>
+                <button onclick="alert('Navigating to Clubs section!')" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; color: #ffffff !important; border: none !important; border-radius: 10px !important; padding: 10px 20px !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer !important; width: 100% !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;">View Clubs</button>
+            </div>
+
+            <!-- 4. Notifications Card -->
+            <div style="background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-top: 5px solid #3b82f6 !important; border-radius: 18px !important; padding: 30px 20px !important; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04) !important;">
+                <div style="font-size: 32px; margin-bottom: 12px;">🔔</div>
+                <h3 style="color: #0f172a !important; font-size: 20px !important; font-weight: 700 !important; margin-bottom: 8px !important;">Notifications</h3>
+                <p style="color: #334155 !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.5 !important; margin-bottom: 20px !important;">Check latest announcements and updates.</p>
+                <button onclick="alert('No new notifications right now!')" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; color: #ffffff !important; border: none !important; border-radius: 10px !important; padding: 10px 20px !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer !important; width: 100% !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;">View Updates</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+  
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Strip any inline borders or background lines inside #profile
+    document.querySelectorAll("#profile, #profile *").forEach((el) => {
+      el.style.border = "none";
+      el.style.borderLeft = "none";
+      el.style.borderRight = "none";
+      el.style.borderTop = "none";
+      el.style.borderBottom = "none";
+      el.style.outline = "none";
+    });
+  });
+</script>
+
+  <!-- Direct Contact Form Section -->
+<section id="contact" style="background: #ffffff !important; background-color: #ffffff !important; padding: 60px 20px !important;">
+    <div class="contact-card" style="background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-top: 5px solid #3b82f6 !important; border-radius: 20px !important; padding: 40px !important; max-width: 650px !important; margin: 0 auto !important; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;">
+        <div style="font-size: 36px; margin-bottom: 15px; text-align: center;">💬</div>
+        <h2 style="color: #0f172a !important; font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 10px;">Have a <span style="color: #3b82f6;">Question?</span></h2>
+        <p style="color: #475569 !important; font-size: 15px; text-align: center; margin-bottom: 30px;">Directly message the Campus Connect team below.</p>
+        
+        <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent successfully.');" style="display: flex; flex-direction: column; gap: 20px;">
+            <!-- Name Field -->
+            <div style="display: flex; flex-direction: column; text-align: left;">
+                <label style="font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">Your Name</label>
+                <input type="text" placeholder="Enter your full name" required style="padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #ffffff; color: #0f172a;">
+            </div>
+            
+            <!-- Email Field -->
+            <div style="display: flex; flex-direction: column; text-align: left;">
+                <label style="font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">Email Address</label>
+                <input type="email" placeholder="Enter your email address" required style="padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #ffffff; color: #0f172a;">
+            </div>
+
+            <!-- Message Field -->
+            <div style="display: flex; flex-direction: column; text-align: left;">
+                <label style="font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">Your Message</label>
+                <textarea rows="4" placeholder="Write your message or query here..." required style="padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #ffffff; color: #0f172a; resize: vertical;"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; color: #ffffff !important; border: none !important; border-radius: 10px !important; padding: 14px 24px !important; font-weight: 600 !important; font-size: 15px !important; cursor: pointer !important; width: 100% !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;">Send Message ✉️</button>
+        </form>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Campus Connect | All Rights Reserved
+        </p>
+
+        <p>
+            Made with using HTML, CSS & JavaScript
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+<style id="profile-final-fix-style">
+  /* Clean up all leftover blue lines and match the Student Login card look */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #profile {
+    display: block !important;
+    padding: 36px 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #loginMatchProfileCard {
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 26px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.94) 0%, rgba(235, 241, 255, 0.90) 100%) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+    text-align: center !important;
+  }
+
+  #loginMatchProfileCard h2 {
+    margin: 0 0 22px 0 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #loginMatchProfileCard .login-style-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  #loginMatchProfileCard .login-style-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+  }
+
+  #loginMatchProfileCard .login-style-value {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1f2937 !important;
+    word-break: break-word !important;
+  }
+
+  #loginMatchProfileCard .login-style-btn {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    background: #1d88e5 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(29, 136, 229, 0.25) !important;
+  }
+</style>
+
+<script>
+  // Allow editing Email, Course, and College when Edit Profile is clicked
+  window.editProfile = function () {
+    const emailEl = document.getElementById("profileEmail");
+    const courseEl = document.getElementById("profileCourse");
+    const collegeEl = document.getElementById("profileCollege");
+
+    if (!emailEl || !courseEl || !collegeEl) return;
+
+    const newEmail = prompt("Enter Email:", emailEl.textContent.trim());
+    if (newEmail !== null && newEmail.trim() !== "") {
+      emailEl.textContent = newEmail.trim();
+    }
+
+    const newCourse = prompt("Enter Course:", courseEl.textContent.trim());
+    if (newCourse !== null && newCourse.trim() !== "") {
+      courseEl.textContent = newCourse.trim();
+    }
+
+    const newCollege = prompt("Enter College:", collegeEl.textContent.trim());
+    if (newCollege !== null && newCollege.trim() !== "") {
+      collegeEl.textContent = newCollege.trim();
+    }
+  };
+</script>
+<style id="profile-force-clean-style">
+  /* Force clean Student Login card appearance without stray blue lines */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #profile {
+    display: block !important;
+    padding: 36px 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #loginMatchProfileCard {
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 26px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.94) 0%, rgba(235, 241, 255, 0.90) 100%) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+    text-align: center !important;
+  }
+
+  #loginMatchProfileCard h2 {
+    margin: 0 0 22px 0 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #loginMatchProfileCard .login-style-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  #loginMatchProfileCard .login-style-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+  }
+
+  #loginMatchProfileCard .login-style-value {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1f2937 !important;
+  }
+
+  #loginMatchProfileCard .login-style-btn {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    background: #1d88e5 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(29, 136, 229, 0.25) !important;
+  }
+</style>
+
+<script>
+  // Attach a guaranteed click handler for editing profile fields
+  document.addEventListener("DOMContentLoaded", function () {
+    const profileSection = document.getElementById("profile");
+    if (!profileSection) return;
+
+    const editBtn = profileSection.querySelector("button");
+    if (editBtn) {
+      editBtn.removeAttribute("onclick");
+      editBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const emailEl = document.getElementById("profileEmail");
+        const courseEl = document.getElementById("profileCourse");
+        const collegeEl = document.getElementById("profileCollege");
+
+        if (emailEl) {
+          const updatedEmail = window.prompt("Enter new Email:", emailEl.textContent.trim());
+          if (updatedEmail !== null && updatedEmail.trim() !== "") {
+            emailEl.textContent = updatedEmail.trim();
+          }
+        }
+
+        if (courseEl) {
+          const updatedCourse = window.prompt("Enter new Course:", courseEl.textContent.trim());
+          if (updatedCourse !== null && updatedCourse.trim() !== "") {
+            courseEl.textContent = updatedCourse.trim();
+          }
+        }
+
+        if (collegeEl) {
+          const updatedCollege = window.prompt("Enter new College:", collegeEl.textContent.trim());
+          if (updatedCollege !== null && updatedCollege.trim() !== "") {
+            collegeEl.textContent = updatedCollege.trim();
+          }
+        }
+      });
+    }
+
+    // Keep stray blue borders cleared
+    setInterval(function () {
+      profileSection.querySelectorAll("*").forEach(function (el) {
+        el.style.border = "none";
+        el.style.borderLeft = "none";
+        el.style.borderRight = "none";
+        el.style.borderTop = "none";
+        el.style.borderBottom = "none";
+        el.style.outline = "none";
+      });
+    }, 300);
+  });
+</script>
+<style id="final-student-profile-style">
+  /* Match Student Login card and remove stray blue borders */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #profile {
+    display: block !important;
+    padding: 36px 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #loginMatchProfileCard {
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 26px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.94) 0%, rgba(235, 241, 255, 0.90) 100%) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+    text-align: center !important;
+  }
+
+  #loginMatchProfileCard h2 {
+    margin: 0 0 22px 0 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #loginMatchProfileCard .login-style-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  #loginMatchProfileCard .login-style-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+  }
+
+  #loginMatchProfileCard .login-style-value,
+  #loginMatchProfileCard .login-style-input {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1f2937 !important;
+    background: transparent !important;
+    text-align: left !important;
+  }
+
+  #loginMatchProfileCard .login-style-btn {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    background: #1d88e5 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(29, 136, 229, 0.25) !important;
+  }
+</style>
+
+<script>
+  // Handle inline editing and saving for Email, Course, and College
+  document.addEventListener("click", function (event) {
+    const clickedEdit = event.target.closest("#editProfileStartBtn");
+    if (clickedEdit) {
+      event.preventDefault();
+      document.getElementById("editEmailInput").value = document.getElementById("profileEmail").textContent.trim();
+      document.getElementById("editCourseInput").value = document.getElementById("profileCourse").textContent.trim();
+      document.getElementById("editCollegeInput").value = document.getElementById("profileCollege").textContent.trim();
+
+      document.getElementById("profileViewMode").style.display = "none";
+      document.getElementById("profileEditMode").style.display = "block";
+      return;
+    }
+
+    const clickedSave = event.target.closest("#saveProfileDoneBtn");
+    if (clickedSave) {
+      event.preventDefault();
+      const emailInput = document.getElementById("editEmailInput").value.trim();
+      const courseInput = document.getElementById("editCourseInput").value.trim();
+      const collegeInput = document.getElementById("editCollegeInput").value.trim();
+
+      if (emailInput) document.getElementById("profileEmail").textContent = emailInput;
+      if (courseInput) document.getElementById("profileCourse").textContent = courseInput;
+      if (collegeInput) document.getElementById("profileCollege").textContent = collegeInput;
+
+      document.getElementById("profileEditMode").style.display = "none";
+      document.getElementById("profileViewMode").style.display = "block";
+    }
+  });
+</script>
+<style id="final-student-profile-style">
+  /* Match Student Login card and remove stray blue borders */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #profile {
+    display: block !important;
+    padding: 36px 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #loginMatchProfileCard {
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 26px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.94) 0%, rgba(235, 241, 255, 0.90) 100%) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+    text-align: center !important;
+  }
+
+  #loginMatchProfileCard h2 {
+    margin: 0 0 22px 0 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #loginMatchProfileCard .login-style-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  #loginMatchProfileCard .login-style-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+  }
+
+  #loginMatchProfileCard .login-style-value,
+  #loginMatchProfileCard .login-style-input {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1f2937 !important;
+    background: transparent !important;
+    text-align: left !important;
+  }
+
+  #loginMatchProfileCard .login-style-btn {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    background: #1d88e5 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(29, 136, 229, 0.25) !important;
+  }
+</style>
+
+<script>
+  // Handle inline editing and saving for Email, Course, and College
+  document.addEventListener("click", function (event) {
+    const clickedEdit = event.target.closest("#editProfileStartBtn");
+    if (clickedEdit) {
+      event.preventDefault();
+      document.getElementById("editEmailInput").value = document.getElementById("profileEmail").textContent.trim();
+      document.getElementById("editCourseInput").value = document.getElementById("profileCourse").textContent.trim();
+      document.getElementById("editCollegeInput").value = document.getElementById("profileCollege").textContent.trim();
+
+      document.getElementById("profileViewMode").style.display = "none";
+      document.getElementById("profileEditMode").style.display = "block";
+      return;
+    }
+
+    const clickedSave = event.target.closest("#saveProfileDoneBtn");
+    if (clickedSave) {
+      event.preventDefault();
+      const emailInput = document.getElementById("editEmailInput").value.trim();
+      const courseInput = document.getElementById("editCourseInput").value.trim();
+      const collegeInput = document.getElementById("editCollegeInput").value.trim();
+
+      if (emailInput) document.getElementById("profileEmail").textContent = emailInput;
+      if (courseInput) document.getElementById("profileCourse").textContent = courseInput;
+      if (collegeInput) document.getElementById("profileCollege").textContent = collegeInput;
+
+      document.getElementById("profileEditMode").style.display = "none";
+      document.getElementById("profileViewMode").style.display = "block";
+    }
+  });
+</script>
+<style id="ultimate-profile-fix-style">
+  /* Force clean stacked Student Login card layout without stray borders */
+  #profile,
+  #profile *,
+  #profile *::before,
+  #profile *::after {
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #profile {
+    display: block !important;
+    width: 100% !important;
+    padding: 36px 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #loginMatchProfileCard {
+    display: block !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 26px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.94) 0%, rgba(235, 241, 255, 0.90) 100%) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+    text-align: center !important;
+  }
+
+  #loginMatchProfileCard h2 {
+    display: block !important;
+    margin: 0 0 22px 0 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #profileViewMode,
+  #profileEditMode {
+    width: 100% !important;
+  }
+
+  #loginMatchProfileCard .login-style-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 14px 0 !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    flex: none !important;
+  }
+
+  #loginMatchProfileCard .login-style-label {
+    display: block !important;
+    width: 100% !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+
+  #loginMatchProfileCard .login-style-value,
+  #loginMatchProfileCard .login-style-input {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1f2937 !important;
+    background: transparent !important;
+    text-align: left !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  #loginMatchProfileCard .login-style-btn {
+    display: block !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    margin: 20px 0 0 0 !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    background: #1d88e5 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(29, 136, 229, 0.25) !important;
+    flex: none !important;
+  }
+</style>
+
+<script>
+  // Enforce clean view/edit visibility and inline editing on load
+  (function () {
+    function syncProfileModes() {
+      const viewMode = document.getElementById("profileViewMode");
+      const editMode = document.getElementById("profileEditMode");
+      if (viewMode && editMode) {
+        if (editMode.dataset.active === "true") {
+          viewMode.style.setProperty("display", "none", "important");
+          editMode.style.setProperty("display", "block", "important");
+        } else {
+          editMode.style.setProperty("display", "none", "important");
+          viewMode.style.setProperty("display", "block", "important");
+        }
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      const editBtn = event.target.closest("#editProfileStartBtn");
+      if (editBtn) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const viewMode = document.getElementById("profileViewMode");
+        const editMode = document.getElementById("profileEditMode");
+
+        document.getElementById("editEmailInput").value = document.getElementById("profileEmail").textContent.trim();
+        document.getElementById("editCourseInput").value = document.getElementById("profileCourse").textContent.trim();
+        document.getElementById("editCollegeInput").value = document.getElementById("profileCollege").textContent.trim();
+
+        editMode.dataset.active = "true";
+        viewMode.style.setProperty("display", "none", "important");
+        editMode.style.setProperty("display", "block", "important");
+        return;
+      }
+
+      const saveBtn = event.target.closest("#saveProfileDoneBtn");
+      if (saveBtn) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const viewMode = document.getElementById("profileViewMode");
+        const editMode = document.getElementById("profileEditMode");
+
+        const emailVal = document.getElementById("editEmailInput").value.trim();
+        const courseVal = document.getElementById("editCourseInput").value.trim();
+        const collegeVal = document.getElementById("editCollegeInput").value.trim();
+
+        if (emailVal) document.getElementById("profileEmail").textContent = emailVal;
+        if (courseVal) document.getElementById("profileCourse").textContent = courseVal;
+        if (collegeVal) document.getElementById("profileCollege").textContent = collegeVal;
+
+        editMode.dataset.active = "false";
+        editMode.style.setProperty("display", "none", "important");
+        viewMode.style.setProperty("display", "block", "important");
+      }
+    }, true);
+
+    window.addEventListener("load", function () {
+      syncProfileModes();
+      setTimeout(syncProfileModes, 200);
+    });
+  })();
+</script>
+<footer id="campusConnectFooter">
+  <div class="cc-footer-container">
+    <div class="cc-footer-grid">
+      <div class="cc-footer-brand">
+        <h3>Campus Connect</h3>
+        <p>Connecting students with campus events, college clubs, and academic community updates in one place.</p>
+      </div>
+
+      <div class="cc-footer-links">
+        <h4>Quick Links</h4>
+        <a href="#about">About</a>
+        <a href="#search-events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#profile">Student Profile</a>
+      </div>
+
+      <div class="cc-footer-contact">
+        <h4>Contact</h4>
+        <p>Email: support@campusconnect.edu</p>
+        <p>Help Desk: Mon - Sat (9 AM - 6 PM)</p>
+      </div>
+    </div>
+
+    <div class="cc-footer-bottom">
+      <p>© 2026 Campus Connect. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style id="campus-connect-footer-style">
+  /* Clean footer matching the soft-blue Campus Connect theme */
+  #campusConnectFooter {
+    width: 100%;
+    margin-top: 48px;
+    padding: 42px 20px 24px 20px;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.96) 0%, rgba(226, 236, 255, 0.94) 100%);
+    color: #1f2937;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.05);
+  }
+
+  #campusConnectFooter .cc-footer-container {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  #campusConnectFooter .cc-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid rgba(31, 41, 55, 0.1);
+  }
+
+  #campusConnectFooter h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d88e5;
+  }
+
+  #campusConnectFooter h4 {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+  }
+
+  #campusConnectFooter p {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b5563;
+  }
+
+  #campusConnectFooter .cc-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #campusConnectFooter .cc-footer-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  #campusConnectFooter .cc-footer-links a:hover {
+    color: #1d88e5;
+  }
+
+  #campusConnectFooter .cc-footer-bottom {
+    padding-top: 18px;
+    text-align: center;
+  }
+
+  #campusConnectFooter .cc-footer-bottom p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+</style>
+<footer id="campusConnectFooter">
+  <div class="cc-footer-container">
+    <div class="cc-footer-grid">
+      <div class="cc-footer-brand">
+        <h3>Campus Connect</h3>
+        <p>Connecting students with campus events, college clubs, and academic community updates in one place.</p>
+      </div>
+
+      <div class="cc-footer-links">
+        <h4>Quick Links</h4>
+        <a href="#about">About</a>
+        <a href="#search-events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#profile">Student Profile</a>
+      </div>
+
+      <div class="cc-footer-contact">
+        <h4>Contact</h4>
+        <p>Email: support@campusconnect.edu</p>
+        <p>Help Desk: Mon - Sat (9 AM - 6 PM)</p>
+      </div>
+    </div>
+
+    <div class="cc-footer-bottom">
+      <p>© 2026 Campus Connect. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style id="campus-connect-footer-force-style">
+  /* Force clean visible footer at the bottom of Campus Connect */
+  #campusConnectFooter {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 5 !important;
+    clear: both !important;
+    width: 100% !important;
+    margin-top: 48px !important;
+    padding: 42px 20px 24px 20px !important;
+    background: linear-gradient(160deg, rgba(241, 246, 255, 0.96) 0%, rgba(226, 236, 255, 0.94) 100%) !important;
+    color: #1f2937 !important;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.05) !important;
+    box-sizing: border-box !important;
+  }
+
+  #campusConnectFooter .cc-footer-container {
+    display: block !important;
+    max-width: 1040px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #campusConnectFooter .cc-footer-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+    gap: 28px !important;
+    padding-bottom: 26px !important;
+    border-bottom: 1px solid rgba(31, 41, 55, 0.12) !important;
+    box-sizing: border-box !important;
+  }
+
+  #campusConnectFooter h3 {
+    display: block !important;
+    margin: 0 0 10px 0 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #1d88e5 !important;
+  }
+
+  #campusConnectFooter h4 {
+    display: block !important;
+    margin: 0 0 12px 0 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+  }
+
+  #campusConnectFooter p {
+    display: block !important;
+    margin: 0 0 8px 0 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #4b5563 !important;
+  }
+
+  #campusConnectFooter .cc-footer-links {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  #campusConnectFooter .cc-footer-links a {
+    display: inline-block !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+    text-decoration: none !important;
+  }
+
+  #campusConnectFooter .cc-footer-links a:hover {
+    color: #1d88e5 !important;
+  }
+
+  #campusConnectFooter .cc-footer-bottom {
+    display: block !important;
+    padding-top: 18px !important;
+    text-align: center !important;
+  }
+
+  #campusConnectFooter .cc-footer-bottom p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: #6b7280 !important;
+  }
+</style>
+
+<script>
+  // Ensure the footer sits cleanly at the very end of the document body
+  (function () {
+    function placeFooterAtEnd() {
+      const footer = document.getElementById("campusConnectFooter");
+      if (footer && document.body && document.body.lastElementChild !== footer) {
+        document.body.appendChild(footer);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", placeFooterAtEnd);
+    } else {
+      placeFooterAtEnd();
+    }
+    window.addEventListener("load", placeFooterAtEnd);
+  })();
+</script>
+<script>
+  // Remove any duplicate footer instances so only one renders
+  (function () {
+    function removeDuplicateFooters() {
+      const footers = document.querySelectorAll("#campusConnectFooter");
+      for (let i = 1; i < footers.length; i++) {
+        footers[i].remove();
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", removeDuplicateFooters);
+    } else {
+      removeDuplicateFooters();
+    }
+    window.addEventListener("load", removeDuplicateFooters);
+  })();
+</script>
+<style id="all-quick-links-scroll-fix-style">
+  html {
+    scroll-behavior: smooth !important;
+  }
+
+  /* Prevent sticky/fixed header from overlapping target sections */
+  section[id],
+  div[id],
+  #about,
+  #events,
+  #search-events,
+  #clubs,
+  #registration,
+  #profile,
+  #login-section {
+    scroll-margin-top: 95px !important;
+  }
+</style>
+
+<script>
+  // Ensure Quick Links scroll cleanly into view below any fixed header
+  (function () {
+    function getHeaderOffset() {
+      const header = document.querySelector("header, nav, .navbar, .topbar");
+      if (header) {
+        const rect = header.getBoundingClientRect();
+        if (rect.height > 0 && rect.height < 160) {
+          return Math.round(rect.height) + 24;
+        }
+      }
+      return 95;
+    }
+
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      const targetId = link.getAttribute("href").slice(1);
+      if (!targetId) return;
+
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      event.preventDefault();
+
+      const offset = getHeaderOffset();
+      const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: "smooth"
+      });
+    });
+  })();
+</script>
+<style id="club-buttons-visibility-fix">
+  /* Ensure club card buttons and their text are clearly visible */
+  #clubs button,
+  #clubs .btn,
+  #clubs [class*="join"],
+  #clubs [class*="club"] button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    background-color: #1d88e5 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+</style>
+
+<script>
+  // Restore missing label text on club action buttons if empty or hidden
+  (function () {
+    function fixClubButtonLabels() {
+      const clubsSection = document.getElementById("clubs") || document.body;
+      const buttons = clubsSection.querySelectorAll("button, a.btn, [role='button']");
+
+      buttons.forEach(function (btn) {
+        const cardText = btn.closest(".card, .club-card, div") ? btn.closest(".card, .club-card, div").textContent : "";
+        const isClubCard = /Coding Club|Art Club|Club/i.test(cardText);
+        if (!isClubCard) return;
+
+        const hasVisibleText = Array.from(btn.childNodes).some(function (node) {
+          return node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0;
+        });
+
+        if (!hasVisibleText) {
+          const textNode = document.createTextNode("Join Club");
+          btn.insertBefore(textNode, btn.firstChild);
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fixClubButtonLabels);
+    } else {
+      fixClubButtonLabels();
+    }
+    window.addEventListener("load", fixClubButtonLabels);
+    setTimeout(fixClubButtonLabels, 300);
+  })();
+</script>
+<script>
+  // Transparentize any outer wrapper box directly holding Connect, Discover, and Grow
+  (function () {
+    function clearAboutOuterBox() {
+      const aboutSec = document.getElementById("about");
+      if (!aboutSec) return;
+
+      const headings = Array.from(aboutSec.querySelectorAll("h1, h2, h3, h4, strong, p, div"));
+      const matches = headings.filter((el) => {
+        const txt = (el.textContent || "").trim();
+        return txt === "Connect" || txt === "Discover" || txt === "Grow";
+      });
+
+      matches.forEach((item) => {
+        let parent = item.parentElement;
+        let depth = 0;
+        while (parent && parent !== aboutSec && depth < 5) {
+          const textLen = (parent.textContent || "").trim().length;
+          if (textLen > 120 && textLen < 900) {
+            parent.style.setProperty("background", "transparent", "important");
+            parent.style.setProperty("background-color", "transparent", "important");
+            parent.style.setProperty("box-shadow", "none", "important");
+            parent.style.setProperty("border", "none", "important");
+          }
+          parent = parent.parentElement;
+          depth++;
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", clearAboutOuterBox);
+    } else {
+      clearAboutOuterBox();
+    }
+    window.addEventListener("load", clearAboutOuterBox);
+  })();
+</script>
+<script>
+  // Update password input placeholder to clean "Enter password"
+  (function () {
+    function cleanPasswordPlaceholder() {
+      const inputs = document.querySelectorAll('input[type="password"], input[placeholder*="password" i]');
+      inputs.forEach(function (input) {
+        if (/enter password/i.test(input.placeholder || "")) {
+          input.placeholder = "Enter password";
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", cleanPasswordPlaceholder);
+    } else {
+      cleanPasswordPlaceholder();
+    }
+    window.addEventListener("load", cleanPasswordPlaceholder);
+    setTimeout(cleanPasswordPlaceholder, 300);
+  })();
+</script>
+</body>
+</html>
